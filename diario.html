@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- © Paola Fucheng · Emotio -->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tu diario emocional en Emotio: registra cómo te sientes, tus logros y tus agradecimientos.">
+  <title>Emotio | Diario</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/api.js" defer></script>
+  <script src="js/diario.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.svg" alt="" width="48" height="48">
+      <span>Emotio</span>
+    </a>
+
+    <nav id="menu" class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="diario.html" aria-current="page">Diario</a></li>
+        <li><a href="herramientas.html">Herramientas</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar a modo oscuro">🌙</button>
+      <a class="icon-btn" href="registro.html" aria-label="Registrarse o iniciar sesión">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>
+        </svg>
+      </a>
+      <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>Tu Diario</h1>
+      <button id="add-entry" class="btn add-btn" type="button" aria-label="Añadir registro nuevo">+</button>
+    </div>
+
+    <!-- Buscador y filtro -->
+    <div class="diary-tools">
+      <div class="form-field">
+        <label for="search">Buscar</label>
+        <input type="search" id="search" placeholder="Título o emoción…">
+      </div>
+      <div class="form-field">
+        <label for="filter-emotion">Filtrar por emoción</label>
+        <select id="filter-emotion">
+          <option value="">Todas</option>
+          <option value="alegria">😊 Alegría</option>
+          <option value="calma">😌 Calma</option>
+          <option value="gratitud">🥰 Gratitud</option>
+          <option value="tristeza">😢 Tristeza</option>
+          <option value="enfado">😠 Enfado</option>
+          <option value="miedo">😨 Miedo</option>
+          <option value="ansiedad">😰 Ansiedad</option>
+          <option value="cansancio">😴 Cansancio</option>
+        </select>
+      </div>
+    </div>
+
+    <section aria-labelledby="registros-titulo">
+      <h2 id="registros-titulo">Tus registros</h2>
+
+      <ul id="entry-list" class="entry-grid">
+        <!-- EJEMPLO TEMPORAL -->
+        <li class="entry-card">
+          <span class="entry-emoji" aria-hidden="true">😊</span>
+          <h3>Un buen día</h3>
+          <p><time datetime="2026-12-01">1 dic 2026</time> · Alegría</p>
+        </li>
+      </ul>
+
+      <p id="empty-message" class="empty-msg" hidden>Aún no tienes registros. Pulsa + para crear el primero.</p>
+    </section>
+  </main>
+
+  <!-- FORMULARIO DE NUEVO REGISTRO -->
+  <dialog id="entry-dialog" aria-labelledby="dialog-titulo">
+    <form id="entry-form" class="form">
+      <h2 id="dialog-titulo">Nuevo registro</h2>
+
+      <div class="form-field">
+        <label for="entry-date">Fecha <span aria-hidden="true">*</span></label>
+        <input type="date" id="entry-date" name="date" required>
+      </div>
+
+      <div class="form-field">
+        <label for="entry-title">Título (opcional)</label>
+        <input type="text" id="entry-title" name="title" maxlength="40" placeholder="Algo que resuma tu día">
+      </div>
+
+      <div class="form-field">
+        <label for="entry-emotion">¿Cómo te has sentido? <span aria-hidden="true">*</span></label>
+        <select id="entry-emotion" name="emotion" required>
+          <option value="">Elige una emoción</option>
+          <option value="alegria">😊 Alegría</option>
+          <option value="calma">😌 Calma</option>
+          <option value="gratitud">🥰 Gratitud</option>
+          <option value="tristeza">😢 Tristeza</option>
+          <option value="enfado">😠 Enfado</option>
+          <option value="miedo">😨 Miedo</option>
+          <option value="ansiedad">😰 Ansiedad</option>
+          <option value="cansancio">😴 Cansancio</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="entry-wins">Pequeños logros del día</label>
+        <textarea id="entry-wins" name="wins" rows="3" maxlength="300" placeholder="Ej: me he duchado, he estudiado, he hecho de comer…"></textarea>
+      </div>
+
+      <div class="form-field">
+        <label for="entry-thanks">Agradecimientos del día</label>
+        <textarea id="entry-thanks" name="thanks" rows="3" maxlength="300" placeholder="Ej: estoy agradecid@ por…"></textarea>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" id="cancel-entry" class="btn btn-secondary">Cancelar</button>
+        <button type="submit" class="btn">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- POPUP MOTIVACIONAL -->
+  <div id="quote-popup" class="popup" role="status" hidden>
+    <p id="quote-text">Cargando frase…</p>
+    <button id="quote-close" class="btn btn-secondary" type="button">Cerrar</button>
+  </div>
+
+  <footer class="site-footer">
+    <p>&copy; Hecho por Paola Fucheng<br>Todos los derechos reservados</p>
+    <ul class="social">
+      <li>
+        <a href="https://github.com/paolafucheng" target="_blank" rel="noopener noreferrer" title="GitHub de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/github.svg" alt="GitHub" width="32" height="32">
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/paolafucheng/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/linkedin.svg" alt="LinkedIn" width="32" height="32">
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+</body>
+</html>

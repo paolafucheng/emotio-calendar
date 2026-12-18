@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Entra o crea tu cuenta en Emotio para empezar tu diario emocional.">
+  <title>Emotio | Únete</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <!-- main.js siempre primero: los demás ficheros usan sus funciones -->
+  <script src="js/main.js" defer></script>
+  <script src="js/formularios.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.svg" alt="" width="48" height="48">
+      <span>Emotio</span>
+    </a>
+
+    <nav id="menu" class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="diario.html">Diario</a></li>
+        <li><a href="herramientas.html">Herramientas</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar a modo oscuro">🌙</button>
+      <a class="icon-btn" href="registro.html" aria-label="Registrarse o iniciar sesión" aria-current="page">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>
+        </svg>
+      </a>
+      <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Únete a Emotio</h1>
+
+    <!-- Formulario único: si el usuario no existe se crea la cuenta; si existe, se inicia sesión -->
+    <section id="auth-card" class="auth-card" aria-labelledby="acceso-titulo">
+      <h2 id="acceso-titulo">Entrar o registrarse</h2>
+      <p>Si es tu primera vez, tu cuenta se creará al entrar.</p>
+
+      <form id="auth-form" class="form">
+        <div class="form-field">
+          <label for="auth-user">Nombre de usuario <span aria-hidden="true">*</span></label>
+          <input type="text" id="auth-user" name="username" required minlength="3" maxlength="20"
+                 pattern="[A-Za-zÁÉÍÓÚáéíóúÑñ0-9_]+" title="Solo letras, números y guion bajo (_)"
+                 autocomplete="username">
+        </div>
+
+        <div class="form-field">
+          <label for="auth-pass">Contraseña <span aria-hidden="true">*</span></label>
+          <input type="password" id="auth-pass" name="password" required minlength="8"
+                 autocomplete="current-password">
+          <p class="hint">Mínimo 8 caracteres.</p>
+        </div>
+
+        <button type="submit" class="btn">Entrar</button>
+        <p id="auth-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <!-- Panel que se muestra (con JS) cuando ya hay sesión iniciada -->
+    <section id="session-panel" class="auth-card" aria-labelledby="sesion-titulo" hidden>
+      <h2 id="sesion-titulo">Sesión iniciada</h2>
+      <p id="session-text"></p>
+      <div class="form-actions">
+        <button id="logout-btn" class="btn btn-secondary" type="button">Cerrar sesión</button>
+        <a class="btn" href="diario.html">Ir a mi diario</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Hecho por Paola Fucheng<br>Todos los derechos reservados</p>
+    <ul class="social">
+      <li>
+        <a href="https://github.com/paolafucheng" target="_blank" rel="noopener noreferrer" title="GitHub de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/github.svg" alt="GitHub" width="32" height="32">
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/paolafucheng/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/linkedin.svg" alt="LinkedIn" width="32" height="32">
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+</body>
+</html>

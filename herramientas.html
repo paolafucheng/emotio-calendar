@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Herramientas de Emotio para trabajar la inteligencia emocional y el autoconocimiento.">
+  <title>Emotio | Herramientas</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.svg" alt="" width="48" height="48">
+      <span>Emotio</span>
+    </a>
+
+    <nav id="menu" class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="diario.html">Diario</a></li>
+        <li><a href="herramientas.html" aria-current="page">Herramientas</a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar a modo oscuro">🌙</button>
+      <a class="icon-btn" href="registro.html" aria-label="Registrarse o iniciar sesión">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>
+        </svg>
+      </a>
+      <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Herramientas</h1>
+    <p>En esta sección, se podrá visualizar la rueda de las emociones y varios descargables para seguir trabajando la inteligencia emocional y el autoconocimiento.</p>
+
+    <section class="wheel" aria-labelledby="rueda-titulo">
+      <h2 id="rueda-titulo">Rueda de las emociones</h2>
+      <p>Cada color representa una emoción. Úsala para ponerle nombre a lo que sientes.</p>
+      <img src="assets/rueda-emociones.jpg" alt="Rueda circular dividida en doce colores; cada color representa una emoción" width="400" height="400">
+    </section>
+
+    <section aria-labelledby="recursos-titulo">
+      <h2 id="recursos-titulo">Recursos para descargar</h2>
+      <ul class="tools-grid">
+        <li class="card tool-card">
+          <h3>Técnicas de respiración</h3>
+          <p>Ejercicios sencillos para calmar el cuerpo y la mente.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="assets/Tecnicas-de-respiracion.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ver técnicas de respiración (PDF, se abre en una pestaña nueva)">Ver</a>
+            <a class="btn" href="assets/Tecnicas-de-respiracion.pdf" download aria-label="Descargar técnicas de respiración (PDF)">Descargar</a>
+          </div>
+        </li>
+        <li class="card tool-card">
+          <h3>Semáforo emocional</h3>
+          <p>Para parar, pensar y decidir qué hacer con lo que sientes.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="assets/Semaforo-emocional.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ver semáforo emocional (PDF, se abre en una pestaña nueva)">Ver</a>
+            <a class="btn" href="assets/Semaforo-emocional.pdf" download aria-label="Descargar semáforo emocional (PDF)">Descargar</a>
+          </div>
+        </li>
+        <li class="card tool-card">
+          <h3>Nube de los sueños</h3>
+          <p>Dibuja y escribe lo que deseas conseguir.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="assets/Nube-de-los-suenos.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ver nube de los sueños (PDF, se abre en una pestaña nueva)">Ver</a>
+            <a class="btn" href="assets/Nube-de-los-suenos.pdf" download aria-label="Descargar nube de los sueños (PDF)">Descargar</a>
+          </div>
+        </li>
+        <li class="card tool-card">
+          <h3>Árbol de fortalezas</h3>
+          <p>Descubre tus cualidades y reconoce lo que se te da bien.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="assets/Arbol-de-fortalezas.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ver árbol de fortalezas (PDF, se abre en una pestaña nueva)">Ver</a>
+            <a class="btn" href="assets/Arbol-de-fortalezas.pdf" download aria-label="Descargar árbol de fortalezas (PDF)">Descargar</a>
+          </div>
+        </li>
+        <li class="card tool-card">
+          <h3>Tarta de la vida</h3>
+          <p>Descubre qué partes de tu vida necesitan equilibrio o mejorar.</p>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="assets/Tarta-de-la-vida.pdf" target="_blank" rel="noopener noreferrer" aria-label="Ver tarta de la vida (PDF, se abre en una pestaña nueva)">Ver</a>
+            <a class="btn" href="assets/Tarta-de-la-vida.pdf" download aria-label="Descargar tarta de la vida (PDF)">Descargar</a>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Hecho por Paola Fucheng<br>Todos los derechos reservados</p>
+    <ul class="social">
+      <li>
+        <a href="https://github.com/paolafucheng" target="_blank" rel="noopener noreferrer" title="GitHub de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/github.svg" alt="GitHub" width="32" height="32">
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/paolafucheng/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/linkedin.svg" alt="LinkedIn" width="32" height="32">
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+</body>
+</html>

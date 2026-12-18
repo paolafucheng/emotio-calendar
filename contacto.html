@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contacta con Emotio: cuéntanos tu duda, sugerencia o comentario.">
+  <title>Emotio | Contáctanos</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/formularios.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">
+      <img src="assets/logo.svg" alt="" width="48" height="48">
+      <span>Emotio</span>
+    </a>
+
+    <nav id="menu" class="nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="diario.html">Diario</a></li>
+        <li><a href="herramientas.html">Herramientas</a></li>
+        <li><a href="contacto.html" aria-current="page">Contáctanos</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <button id="theme-toggle" class="icon-btn" type="button" aria-label="Cambiar a modo oscuro">🌙</button>
+      <a class="icon-btn" href="registro.html" aria-label="Registrarse o iniciar sesión">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+          <circle cx="12" cy="8" r="4"/>
+          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z"/>
+        </svg>
+      </a>
+      <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <h1>Contáctanos</h1>
+
+    <div class="split">
+      <img src="assets/mail.jpg" alt="Sobre de correo electrónico" width="400" height="300">
+
+      <form id="contact-form" class="form">
+        <div class="form-field">
+          <label for="contact-name">Nombre <span aria-hidden="true">*</span></label>
+          <input type="text" id="contact-name" name="name" required minlength="2" maxlength="50" autocomplete="name">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-email">Email <span aria-hidden="true">*</span></label>
+          <input type="email" id="contact-email" name="email" required autocomplete="email">
+        </div>
+
+        <div class="form-field">
+          <label for="contact-reason">Motivo <span aria-hidden="true">*</span></label>
+          <select id="contact-reason" name="reason" required>
+            <option value="">Elige un motivo</option>
+            <option value="duda">Tengo una duda</option>
+            <option value="sugerencia">Quiero hacer una sugerencia</option>
+            <option value="error">He encontrado un error</option>
+            <option value="otro">Otro</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="contact-comment">Comentario <span aria-hidden="true">*</span></label>
+          <textarea id="contact-comment" name="comment" rows="5" required minlength="10" maxlength="500"></textarea>
+        </div>
+
+        <button type="submit" class="btn">Enviar</button>
+        <p id="contact-message" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; Hecho por Paola Fucheng<br>Todos los derechos reservados</p>
+    <ul class="social">
+      <li>
+        <a href="https://github.com/paolafucheng" target="_blank" rel="noopener noreferrer" title="GitHub de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/github.svg" alt="GitHub" width="32" height="32">
+        </a>
+      </li>
+      <li>
+        <a href="https://www.linkedin.com/in/paolafucheng/" target="_blank" rel="noopener noreferrer" title="LinkedIn de Paola Fucheng (se abre en una pestaña nueva)">
+          <img src="assets/linkedin.svg" alt="LinkedIn" width="32" height="32">
+        </a>
+      </li>
+    </ul>
+  </footer>
+
+</body>
+</html>
